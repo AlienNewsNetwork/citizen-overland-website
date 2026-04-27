@@ -2,7 +2,7 @@
 
 Single-page landing site for [citizenoverland.com](https://citizenoverland.com).
 
-50 acres. Real projects. Honest gear. New episode every week.
+Real projects. Honest gear. New episode every week.
 
 - **Channel:** [@CitizenOverland](https://www.youtube.com/@CitizenOverland)
 - **Contact:** citizenoverland@gmail.com
