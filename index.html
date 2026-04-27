@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Citizen Overland — 50 acres. Real projects. Honest gear.</title>
+  <meta name="description" content="Citizen Overland documents the buildout of a 50-acre rural property in Oklahoma — infrastructure projects and honest gear testing. New episode every week.">
+  <meta name="theme-color" content="#0b0c0a">
+
+  <meta property="og:title" content="Citizen Overland">
+  <meta property="og:description" content="50 acres. Real projects. Honest gear. New episode every week.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://citizenoverland.com">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *,*::before,*::after { box-sizing: border-box; }
+    html,body { margin:0; padding:0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:#0b0c0a;
+      color:#e8e6e1;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    a { color:#e8e6e1; }
+    img { max-width:100%; display:block; }
+
+    /* HERO */
+    .hero {
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:2rem 1.5rem 3rem;
+      overflow:hidden;
+      background:
+        radial-gradient(120% 80% at 50% 20%, rgba(120,90,40,0.18), transparent 60%),
+        linear-gradient(180deg, #0b0c0a 0%, #131310 60%, #0b0c0a 100%);
+    }
+    .hero::after {
+      /* placeholder texture — swap for real footage later */
+      content:"";
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.04), transparent 40%),
+        radial-gradient(2px 2px at 70% 60%, rgba(255,255,255,0.03), transparent 40%),
+        radial-gradient(2px 2px at 40% 80%, rgba(255,255,255,0.04), transparent 40%);
+      pointer-events:none;
+    }
+    .nav {
+      position:relative; z-index:2;
+      display:flex; justify-content:space-between; align-items:center;
+      max-width:1100px; margin:0 auto; width:100%;
+      font-family:'Bebas Neue', sans-serif;
+      letter-spacing:0.08em;
+    }
+    .nav .mark { font-size:1.4rem; }
+    .nav a.youtube {
+      text-decoration:none;
+      border:1px solid #3a3a36;
+      padding:0.5rem 0.9rem;
+      font-size:0.95rem;
+      transition:border-color .2s, background .2s;
+    }
+    .nav a.youtube:hover { border-color:#e8e6e1; background:rgba(255,255,255,0.04); }
+
+    .hero-inner {
+      position:relative; z-index:2;
+      max-width:1100px; margin:0 auto; width:100%;
+      flex:1; display:flex; flex-direction:column; justify-content:center;
+      padding:3rem 0;
+    }
+    h1 {
+      font-family:'Bebas Neue', sans-serif;
+      font-weight:400;
+      font-size:clamp(3rem, 9vw, 6.5rem);
+      line-height:0.95;
+      letter-spacing:0.01em;
+      margin:0 0 1.25rem;
+      text-transform:uppercase;
+    }
+    h1 .accent { color:#c89a4a; display:block; }
+    .lede {
+      font-size:clamp(1.05rem, 1.4vw, 1.25rem);
+      max-width:38rem;
+      color:#bdbab2;
+      margin:0 0 2.5rem;
+    }
+    .cta-row {
+      display:flex; gap:0.75rem; flex-wrap:wrap;
+    }
+    .btn {
+      display:inline-block;
+      padding:0.85rem 1.4rem;
+      text-decoration:none;
+      font-family:'Bebas Neue', sans-serif;
+      letter-spacing:0.1em;
+      font-size:1rem;
+      border:1px solid #e8e6e1;
+      transition:background .2s, color .2s;
+    }
+    .btn.primary { background:#e8e6e1; color:#0b0c0a; }
+    .btn.primary:hover { background:#c89a4a; border-color:#c89a4a; color:#0b0c0a; }
+    .btn.ghost:hover { background:rgba(255,255,255,0.06); }
+
+    .scroll-cue {
+      position:relative; z-index:2;
+      max-width:1100px; margin:0 auto; width:100%;
+      font-family:'Bebas Neue', sans-serif;
+      font-size:0.85rem; letter-spacing:0.2em;
+      color:#7a7770;
+    }
+
+    /* ABOUT */
+    section.about {
+      padding:5rem 1.5rem;
+      max-width:900px; margin:0 auto;
+    }
+    section.about h2 {
+      font-family:'Bebas Neue', sans-serif;
+      font-weight:400;
+      font-size:clamp(2rem, 4vw, 2.75rem);
+      letter-spacing:0.04em;
+      margin:0 0 1.5rem;
+    }
+    section.about p {
+      font-size:1.1rem;
+      color:#bdbab2;
+      margin:0 0 1.25rem;
+      max-width:46rem;
+    }
+    .pillars {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:1.5rem;
+      margin-top:3rem;
+    }
+    .pillar {
+      border-top:2px solid #c89a4a;
+      padding-top:1rem;
+    }
+    .pillar h3 {
+      font-family:'Bebas Neue', sans-serif;
+      font-weight:400;
+      letter-spacing:0.06em;
+      margin:0 0 0.5rem;
+      font-size:1.3rem;
+    }
+    .pillar p { margin:0; color:#bdbab2; font-size:0.98rem; }
+
+    /* SIGNUP */
+    section.signup {
+      padding:5rem 1.5rem;
+      background:#131310;
+      border-top:1px solid #1f1f1c;
+      border-bottom:1px solid #1f1f1c;
+    }
+    .signup-inner { max-width:600px; margin:0 auto; text-align:center; }
+    .signup h2 {
+      font-family:'Bebas Neue', sans-serif;
+      font-weight:400;
+      font-size:clamp(2rem, 4vw, 2.75rem);
+      letter-spacing:0.04em;
+      margin:0 0 0.75rem;
+    }
+    .signup p { color:#bdbab2; margin:0 0 2rem; }
+    form.email-form {
+      display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center;
+    }
+    form.email-form input[type=email] {
+      flex:1 1 260px;
+      padding:0.85rem 1rem;
+      font-size:1rem;
+      font-family:inherit;
+      background:#0b0c0a;
+      border:1px solid #3a3a36;
+      color:#e8e6e1;
+      outline:none;
+    }
+    form.email-form input[type=email]:focus { border-color:#c89a4a; }
+    form.email-form button {
+      padding:0.85rem 1.4rem;
+      font-family:'Bebas Neue', sans-serif;
+      letter-spacing:0.1em;
+      font-size:1rem;
+      background:#e8e6e1; color:#0b0c0a;
+      border:1px solid #e8e6e1;
+      cursor:pointer;
+      transition:background .2s, border-color .2s;
+    }
+    form.email-form button:hover { background:#c89a4a; border-color:#c89a4a; }
+    .form-note {
+      margin-top:1rem; font-size:0.85rem; color:#7a7770;
+    }
+    .form-status { margin-top:1rem; font-size:0.95rem; min-height:1.2em; color:#c89a4a; }
+
+    /* FOOTER */
+    footer {
+      padding:3rem 1.5rem 4rem;
+      max-width:1100px; margin:0 auto;
+      display:flex; justify-content:space-between; gap:2rem; flex-wrap:wrap;
+      font-size:0.95rem; color:#7a7770;
+    }
+    footer a { color:#bdbab2; text-decoration:none; }
+    footer a:hover { color:#e8e6e1; }
+    .foot-brand { font-family:'Bebas Neue', sans-serif; letter-spacing:0.08em; font-size:1.1rem; color:#e8e6e1; }
+    .foot-links { display:flex; gap:1.5rem; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="nav">
+      <span class="mark">Citizen Overland</span>
+      <a class="youtube" href="https://www.youtube.com/@CitizenOverland" target="_blank" rel="noopener">Watch on YouTube</a>
+    </nav>
+
+    <div class="hero-inner">
+      <h1>
+        50 Acres.
+        <span class="accent">Real projects.</span>
+        Honest gear.
+      </h1>
+      <p class="lede">
+        Documenting the buildout of a rural property in Hulbert, Oklahoma — infrastructure projects, gear that gets pushed past the spec sheet, and the failures along the way. New episode every week.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://www.youtube.com/@CitizenOverland" target="_blank" rel="noopener">Watch the channel</a>
+        <a class="btn ghost" href="#signup">Get the next episode</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue">Scroll —</div>
+  </header>
+
+  <section class="about">
+    <h2>What this is</h2>
+    <p>
+      Citizen Overland is one guy, fifty acres, and the long unglamorous list of things that have to get built before a property runs itself — trails cut by hand, twelve security cameras across the back fence, a solar WiFi bridge to the barn, fiber pulled across an Oklahoma county road.
+    </p>
+    <p>
+      Every episode shows the decision before the result. Every piece of gear gets used until it earns its place or breaks trying. No hype, no sponsorship-driven verdicts, no review of anything that hasn't been on the property.
+    </p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Infrastructure</h3>
+        <p>Cameras, networking, solar, gates, mowing, fiber. The stuff a property actually needs.</p>
+      </div>
+      <div class="pillar">
+        <h3>Honest Gear Testing</h3>
+        <p>Tractors, mowers, power stations, tools. Used hard. Reviewed once they've been earned or returned.</p>
+      </div>
+      <div class="pillar">
+        <h3>What It Costs</h3>
+        <p>Real numbers, no estimates. What the install actually ran, line by line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="signup">
+    <div class="signup-inner">
+      <h2>Get the next episode</h2>
+      <p>One email when each episode drops. Nothing else. No spam, no funnel.</p>
+      <form class="email-form" onsubmit="return handleSignup(event)">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <p class="form-note">Email collection coming soon. For now, hit Subscribe on YouTube.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="foot-brand">Citizen Overland</div>
+      <div>50 acres in Hulbert, Oklahoma.</div>
+    </div>
+    <div class="foot-links">
+      <a href="https://www.youtube.com/@CitizenOverland" target="_blank" rel="noopener">@CitizenOverland</a>
+      <a href="https://www.instagram.com/citizenoverland" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:citizenoverland@gmail.com">citizenoverland@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    function handleSignup(e){
+      e.preventDefault();
+      var status = document.getElementById('formStatus');
+      status.textContent = "Thanks — list isn't live yet. Hit Subscribe on YouTube and you'll catch every episode.";
+      e.target.reset();
+      return false;
+    }
+  </script>
+
+</body>
+</html>
